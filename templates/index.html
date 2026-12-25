@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Camp Queue Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef5ff;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        h1 { color: #1769aa; text-align: center; }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+        li { padding: 8px; border-bottom: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Health Camp Queue</h1>
+    <h3>Patient Registration</h3>
+
+    <form action="/register" method="POST">
+        <input name="name" placeholder="Patient Name" required>
+        <input name="age" type="number" placeholder="Age" required>
+        <input name="phone" placeholder="Phone Number" required>
+        <button type="submit">Register Patient</button>
+    </form>
+
+    <h3>Registered Patients</h3>
+    <ol>
+        {% for patient in patients %}
+        <li>
+            {{ patient[1] }} - Age: {{ patient[2] }}
+            - Token: {{ patient[0] }}
+        </li>
+        {% endfor %}
+    </ol>
+</div>
+</body>
+</html>
